@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auris Atelier: How Sound Becomes Perception</title>
+    <meta
+      name="description"
+      content="Interactive Grade 8-12 and Physics Olympiad exploration of human hearing, middle-ear impedance matching, cochlear tonotopy, and sound safety."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header id="site-header" class="site-header is-hidden" aria-label="Primary navigation">
+      <a href="#story-track" class="brand-wordmark" data-jump-top>Auris Atelier</a>
+      <div class="header-actions">
+        <a href="#acoustic-lab" class="header-btn header-btn-primary">Acoustic Lab</a>
+        <button
+          id="perf-toggle"
+          type="button"
+          class="header-btn header-btn-subtle"
+          aria-expanded="false"
+          aria-controls="perf-popover"
+        >
+          Perf
+        </button>
+      </div>
+    </header>
+
+    <aside id="perf-popover" class="perf-popover" hidden aria-label="Performance metrics">
+      <div class="perf-row">
+        <span>Frame rate</span>
+        <strong id="perf-fps">60 FPS</strong>
+      </div>
+      <div class="perf-row">
+        <span>Frame time</span>
+        <strong id="perf-ms">16.6 ms</strong>
+      </div>
+      <div class="perf-row">
+        <span>3D renderer</span>
+        <strong id="perf-state">Active</strong>
+      </div>
+      <div class="perf-row">
+        <span>Pixel ratio</span>
+        <strong id="perf-dpr">1.0x</strong>
+      </div>
+      <div class="perf-row">
+        <span>GLB triangles</span>
+        <strong id="perf-tris">40,296</strong>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Scroll-driven 2.5D Parallax Story Track -->
+      <section id="story-track" class="story-track" aria-label="How sound becomes perception">
+        <div class="stage-viewport">
+          <div id="stage-frame" class="stage-frame">
+            <!-- Cover Scene (p = 0.00 - 0.17) -->
+            <img
+              id="layer-s1-scene"
+              class="parallax-layer layer-cover-scene"
+              src="./layers/s1-scene-3840.webp"
+              alt="Full anatomical cutaway of the human outer, middle, and inner ear on warm ivory"
+            />
+            <div id="cover-title-wrap" class="cover-title-wrap">
+              <h1 class="cover-title">Auris Atelier</h1>
+              <p class="cover-subtitle">How airborne pressure becomes conscious perception.</p>
+            </div>
+            <img
+              id="layer-s1-mid"
+              class="parallax-layer layer-cover-mid"
+              src="./layers/s1-mid-ossicles-3840.webp"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              id="layer-s1-near"
+              class="parallax-layer layer-cover-near"
+              src="./layers/s1-near-cochlea-3840.webp"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <!-- Act 1: Sound Capture (p = 0.16 - 0.36) -->
+            <img
+              id="layer-s2-scene"
+              class="parallax-layer layer-act"
+              src="./layers/s2-canal-backdrop-3840.webp"
+              alt="Macro cutaway of the pinna and external auditory canal"
+            />
+
+            <!-- Act 2: Mechanical Amplification (p = 0.36 - 0.58) -->
+            <img
+              id="layer-s3-scene"
+              class="parallax-layer layer-act"
+              src="./layers/s3-middle-ear-backdrop-3840.webp"
+              alt="Sculpted 3D render of the tympanic membrane, malleus, incus, stapes, and oval window"
+            />
+
+            <!-- Act 3 & Act 4: Cochlea & Auditory Nerve (p = 0.58 - 1.00) -->
+            <img
+              id="layer-s4-scene"
+              class="parallax-layer layer-act"
+              src="./layers/s4-cochlea-backdrop-3840.webp"
+              alt="Cutaway spiral cochlea revealing the tonotopic basilar membrane and golden auditory nerve"
+            />
+            <img
+              id="layer-s4-near"
+              class="parallax-layer layer-near-nerve"
+              src="./layers/s4-near-nerve-3840.webp"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+
+          <!-- Narrative Copy Pockets (strictly positioned over calm ivory space) -->
+          <article id="beat-act1" class="story-beat beat-right" aria-label="Act 1">
+            <h2>Sound capture sharpens speech before it strikes the drum</h2>
+            <p>
+              The outer pinna funnels pressure waves into a 2.5 cm ear canal acting as a
+              quarter-wave resonator. Frequencies between 2.7 and 3.0 kHz gain 10 to 15 dB before
+              reaching the tympanic membrane.
+            </p>
+            <p class="beat-metric">Audible span: 20 Hz to 20 kHz &middot; Reference 20 &mu;Pa (0 dB SPL)</p>
+          </article>
+
+          <article id="beat-act2" class="story-beat beat-left" aria-label="Act 2">
+            <h2>Three tiny bones bridge air to fluid with 22-fold force</h2>
+            <p>
+              A direct air-to-water boundary reflects 99.9% of sound energy. Pairing a 17.2:1
+              membrane-to-footplate area ratio with a 1.3:1 ossicular lever boosts pressure by
+              roughly 22.3x (+26.9 dB).
+            </p>
+            <p class="beat-metric">Area 55 mm&sup2; / 3.2 mm&sup2; &middot; Static balance via Eustachian tube</p>
+          </article>
+
+          <article id="beat-act3" class="story-beat beat-left" aria-label="Act 3">
+            <h2>A tapered spiral sorts every pitch by physical place</h2>
+            <p>
+              Stapes motion launches traveling waves from the cochlea's base toward its apex. High
+              frequencies peak near the narrow, stiff base; low tones sweep to the wide, flexible
+              apex 35 mm away.
+            </p>
+            <p class="beat-metric">2.65 spiral turns &middot; ~12,000 prestin-powered outer hair cells</p>
+          </article>
+
+          <article id="beat-act4" class="story-beat beat-left" aria-label="Act 4">
+            <h2>Sheared hair cells turn fluid ripples into nerve impulses</h2>
+            <p>
+              Stereocilia tip links open potassium channels driven by a +80 mV endocochlear
+              potential. Inner hair cells release glutamate onto CN VIII fibers that carry timing
+              and place cues to the brain.
+            </p>
+            <a href="#acoustic-lab" class="cta-primary">Enter the Acoustic Lab</a>
+          </article>
+
+          <div class="story-progress-track" aria-hidden="true">
+            <div id="story-progress-fill" class="story-progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Three.js + Web Audio Acoustic Lab -->
+      <section id="acoustic-lab" class="lab-section" aria-labelledby="lab-heading">
+        <div class="section-inner">
+          <div class="section-header">
+            <h2 id="lab-heading">Explore sound physics in real time</h2>
+            <p>
+              Tune pitch, loudness, hearing health, and playback speed to watch compression waves,
+              ossicular levers, cochlear tonotopy, and nerve impulses respond together.
+            </p>
+          </div>
+
+          <div class="lab-stage-wrap">
+            <div id="lab-canvas-host" class="lab-canvas-host" role="region" aria-label="Interactive 3D ear model">
+              <div id="hotspot-layer" class="hotspot-layer"></div>
+              <button id="reset-camera-btn" type="button" class="stage-reset-btn">Reset view</button>
+              <div id="lab-loading" class="lab-loading">Loading 3D anatomy...</div>
+            </div>
+
+            <aside id="hotspot-card" class="hotspot-card" hidden aria-live="polite">
+              <div class="hotspot-card-head">
+                <h3 id="hotspot-title">Pinna and ear canal</h3>
+                <button id="hotspot-close" type="button" class="icon-close" aria-label="Close anatomy card">
+                  &times;
+                </button>
+              </div>
+              <p id="hotspot-metric" class="hotspot-metric"></p>
+              <p id="hotspot-physics" class="hotspot-body"></p>
+              <p id="hotspot-biology" class="hotspot-body muted"></p>
+            </aside>
+          </div>
+
+          <div class="lab-controls-panel">
+            <div class="controls-grid">
+              <div class="control-block">
+                <div class="control-label-row">
+                  <label for="freq-slider">Frequency</label>
+                  <output id="freq-output" for="freq-slider">1.00 kHz</output>
+                </div>
+                <input
+                  id="freq-slider"
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value="566"
+                  step="1"
+                  aria-label="Sound frequency in Hertz, logarithmic scale"
+                />
+                <div class="range-ends">
+                  <span>20 Hz</span>
+                  <span>1 kHz</span>
+                  <span>20 kHz</span>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <div class="control-label-row">
+                  <label for="db-slider">Intensity</label>
+                  <output id="db-output" for="db-slider">65 dB SPL</output>
+                </div>
+                <input
+                  id="db-slider"
+                  type="range"
+                  min="20"
+                  max="120"
+                  value="65"
+                  step="1"
+                  aria-label="Sound intensity in decibels SPL"
+                />
+                <p id="safety-indicator" class="safety-line safety-safe">
+                  Safe for prolonged listening &middot; No daily limit (NIDCD baseline &le; 70 dBA)
+                </p>
+              </div>
+
+              <div class="control-block control-preset-block">
+                <label for="preset-select">Sound preset</label>
+                <select id="preset-select" class="preset-select">
+                  <option value="sine">Pure sine</option>
+                  <option value="violin">Concert violin</option>
+                  <option value="voice">Human voice</option>
+                  <option value="drum">Bass drum</option>
+                  <option value="mosquito">Mosquito 16 kHz</option>
+                </select>
+                <p id="preset-desc" class="control-hint">
+                  Single-frequency test tone isolating one cochlear resonance peak.
+                </p>
+              </div>
+            </div>
+
+            <div class="controls-toolbar">
+              <div class="toolbar-actions">
+                <button id="audio-toggle" type="button" class="control-btn" aria-pressed="false">
+                  Listen
+                </button>
+                <label class="switch-control" for="slowmo-toggle">
+                  <input id="slowmo-toggle" type="checkbox" />
+                  <span>Slow motion (0.1x)</span>
+                </label>
+              </div>
+
+              <div class="segmented-control" role="radiogroup" aria-label="Hearing mode">
+                <button type="button" class="seg-btn is-selected" role="radio" aria-checked="true" data-mode="normal">
+                  Normal hearing
+                </button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-mode="conductive">
+                  Conductive loss
+                </button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-mode="sensorineural">
+                  Sensorineural loss
+                </button>
+              </div>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-item">
+                <span>Wavelength in air</span>
+                <strong id="readout-wavelength">34.3 cm</strong>
+              </div>
+              <div class="readout-item">
+                <span>Canal boost</span>
+                <strong id="readout-canal">+0.2 dB</strong>
+              </div>
+              <div class="readout-item">
+                <span>Middle-ear gain</span>
+                <strong id="readout-gain">22.3x (+26.9 dB)</strong>
+              </div>
+              <div class="readout-item">
+                <span>Cochlear peak place</span>
+                <strong id="readout-place">21.0 mm from base</strong>
+              </div>
+            </div>
+
+            <div class="anatomy-focus-row" aria-label="Focus 3D anatomy">
+              <span class="focus-row-label">Inspect structure:</span>
+              <button type="button" class="focus-link" data-focus-hotspot="canal">Ear canal</button>
+              <button type="button" class="focus-link" data-focus-hotspot="eardrum">Eardrum</button>
+              <button type="button" class="focus-link" data-focus-hotspot="ossicles">Ossicles</button>
+              <button type="button" class="focus-link" data-focus-hotspot="eustachian">Eustachian tube</button>
+              <button type="button" class="focus-link" data-focus-hotspot="cochlea">Cochlea</button>
+              <button type="button" class="focus-link" data-focus-hotspot="nerve">Auditory nerve</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtractive Scientific SVG Diagrams & Native Comparison Matrix -->
+      <section id="scientific-diagrams" class="diagrams-section" aria-labelledby="diagrams-heading">
+        <div class="section-inner">
+          <div class="section-header">
+            <h2 id="diagrams-heading">Follow energy and frequency across the entire ear</h2>
+            <p>
+              Both diagrams stay synchronized with the Acoustic Lab controls so you can compare
+              physical geometry, impedance matching, and safe hearing limits side by side.
+            </p>
+          </div>
+
+          <div id="tonotopic-strip" class="visual-block"></div>
+          <div id="energy-chain" class="visual-block"></div>
+
+          <div class="table-block">
+            <h3>Outer, middle, and inner ear comparison</h3>
+            <div class="table-scroll">
+              <table class="anatomy-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Region</th>
+                    <th scope="col">Medium</th>
+                    <th scope="col">Primary mechanism</th>
+                    <th scope="col">Key structures</th>
+                    <th scope="col">Typical impairments</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Outer ear</th>
+                    <td>Air (415 Rayls)</td>
+                    <td>Sound capture and quarter-wave canal resonance (~10 to 15 dB near 3 kHz)</td>
+                    <td>Pinna, concha, external auditory canal (~2.5 cm), lateral eardrum</td>
+                    <td>Cerumen impaction, swimmer's ear, canal obstruction (conductive loss)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Middle ear</th>
+                    <td>Air cavity with solid levers</td>
+                    <td>Impedance matching: 17.2:1 area ratio &times; 1.3:1 lever (~22.3x pressure gain)</td>
+                    <td>Tympanic membrane, malleus, incus, stapes, Eustachian tube (~36 mm)</td>
+                    <td>Otitis media effusion, tympanic perforation, otosclerosis, Eustachian dysfunction</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Inner ear</th>
+                    <td>Perilymph &amp; endolymph fluid (1.48&times;10<sup>6</sup> Rayls)</td>
+                    <td>Traveling-wave tonotopy, active OHC amplification, mechanoelectrical transduction</td>
+                    <td>Oval window, vestibule, semicircular canals, 35 mm basilar membrane, hair cells, CN VIII</td>
+                    <td>Noise-induced 4 kHz notch, presbycusis, cochlear ribbon synaptopathy (sensorineural loss)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-block">
+            <h3>Verified safe listening thresholds (NIOSH, WHO, and OSHA)</h3>
+            <div class="table-scroll">
+              <table class="anatomy-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Sound level</th>
+                    <th scope="col">NIOSH daily limit (3-dB rule)</th>
+                    <th scope="col">WHO-ITU weekly note</th>
+                    <th scope="col">OSHA legal rule (5-dB rule)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">70 dBA or lower</th>
+                    <td>No daily risk (NIDCD baseline)</td>
+                    <td>Safe for prolonged listening</td>
+                    <td>Below action level</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">85 dBA</th>
+                    <td>8 hours / day</td>
+                    <td>~12.6 hr / week (adults)</td>
+                    <td>Action level (conservation required)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">91 dBA</th>
+                    <td>2 hours / day</td>
+                    <td>~3.1 hr / week (adults)</td>
+                    <td>~7 hours / day</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">100 dBA</th>
+                    <td>15 minutes / day</td>
+                    <td>~24 min / week; venue 15-min mean cap</td>
+                    <td>2 hours / day</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">120 dBA</th>
+                    <td>~9 seconds (pain threshold)</td>
+                    <td>Immediate acute injury risk</td>
+                    <td>Exceeds 115 dBA continuous ceiling</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-inner footer-inner">
+        <p>
+          <strong>Auris Atelier</strong> &middot; Grounded in Purves <em>Neuroscience</em>, Shaw
+          (1974), Greenwood (1990), Kurokawa &amp; Goode (1995), Aibara et al. (2001), NIOSH
+          98-126, WHO-ITU H.870, and NIDCD primary references.
+        </p>
+        <a href="#story-track" class="footer-top" data-jump-top>Back to top</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

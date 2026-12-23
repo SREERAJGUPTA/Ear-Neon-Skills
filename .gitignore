@@ -1,0 +1,6 @@
+node_modules/
+dist/
+qa-captures/
+work/
+.DS_Store
+*.log

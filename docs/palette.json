@@ -1,0 +1,84 @@
+{
+  "project": "Auris Atelier: How Sound Becomes Perception",
+  "sourceReference": "assets/source/ear-cutaway.png",
+  "palette": {
+    "background": {
+      "ivory": "#FDF0E1",
+      "highlight": "#FCF1E4",
+      "edge": "#FBEEDE",
+      "vignette": "#F4DEC6"
+    },
+    "outerEar": {
+      "peachMid": "#F4A58B",
+      "peachHighlight": "#F4BCB2",
+      "peachShadow": "#B84E38",
+      "canalWarm": "#BD6448"
+    },
+    "temporalBone": {
+      "highlight": "#F8D5A0",
+      "mid": "#DEA76A",
+      "shadow": "#B3743B"
+    },
+    "middleEar": {
+      "mucosa": "#B44C3B",
+      "eustachian": "#DB946D",
+      "tympanicMembrane": "#CFB7A0"
+    },
+    "ossicles": {
+      "highlight": "#F2D6AE",
+      "mid": "#D6B284",
+      "shadow": "#B58C5E"
+    },
+    "innerEar": {
+      "cochleaMid": "#90BCB1",
+      "cochleaHighlight": "#BACFC7",
+      "cochleaDeep": "#6E9179",
+      "semicircularCanals": "#A2C9C5"
+    },
+    "auditoryNerve": {
+      "goldMid": "#E7BB5B",
+      "goldHighlight": "#FEF1BE",
+      "goldShadow": "#C49334"
+    },
+    "ui": {
+      "inkDark": "#2A1F1B",
+      "inkMuted": "#635047"
+    }
+  },
+  "models": {
+    "ossicles_rig": {
+      "path": "public/models/ossicles_rig.glb",
+      "coordinateSystem": "glTF Y-up (exported from Blender Z-up via export_yup=True)",
+      "blenderPivots": {
+        "TympanicMembrane": [0.0, 0.0, 0.0],
+        "Malleus": [0.44, 0.0, 0.56],
+        "Incus": [0.84, 0.0, 0.48],
+        "Stapes": [1.37, 0.0, -0.05],
+        "OvalWindow": [2.05, 0.0, -0.1]
+      }
+    },
+    "cochlea_cutaway": {
+      "path": "public/models/cochlea_cutaway.glb",
+      "coordinateSystem": "glTF Y-up (exported from Blender Z-up via export_yup=True)",
+      "blenderPivots": {
+        "Vestibule": [-0.85, 0.0, 0.25],
+        "AnteriorCanal": [-0.72, -0.06, 0.62],
+        "PosteriorCanal": [-1.05, 0.22, 0.48],
+        "LateralCanal": [-1.1, -0.18, 0.22],
+        "CochleaShell": [0.55, 0.0, -0.45],
+        "BasilarMembrane": [0.55, 0.0, -0.45],
+        "AuditoryNerve": [1.15, 0.0, 0.15]
+      },
+      "basilarMembraneUV": {
+        "u": "Normalized Greenwood coordinate x from 0.0 (apex, ~20 Hz) to 1.0 (base, ~20 kHz)",
+        "v": "Transverse width from 0.0 (inner modiolus) to 1.0 (outer spiral wall)"
+      },
+      "greenwoodHuman": {
+        "A": 165.4,
+        "a": 2.1,
+        "k": 0.88,
+        "lengthMm": 35.0
+      }
+    }
+  }
+}
